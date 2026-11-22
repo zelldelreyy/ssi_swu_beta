@@ -19,12 +19,16 @@
     SI.initCounts();
   }
 
-  /* Empat wajah pertama */
+  /* Empat wajah pertama — utamakan anggota yang sudah punya foto asli (.png) */
   var strip = document.getElementById("home-members");
   if (strip) {
-    strip.innerHTML = (SI.MEMBERS || []).slice(0, 4).map(function (m, i) {
+    var allMembers = SI.MEMBERS || [];
+    var withPhoto = allMembers.filter(function (m) { return m.photo && m.photo.indexOf('.png') !== -1; });
+    var featured = withPhoto.length >= 4 ? withPhoto.slice(0, 4) : allMembers.slice(0, 4);
+    strip.innerHTML = featured.map(function (m) {
+      var idx = allMembers.indexOf(m);
       return (
-        '<a class="member-mini" href="anggota.html#m-' + (i + 1) + '" data-reveal>' +
+        '<a class="member-mini" href="anggota.html#m-' + (idx + 1) + '" data-reveal>' +
           '<img src="' + esc(m.photo) + '" alt="' + esc(T("Foto ") + m.name) + '" loading="lazy" decoding="async" width="900" height="600">' +
           '<span class="member-mini__body">' +
             '<span class="member-mini__name">' + esc(m.name) + "</span>" +

@@ -25,9 +25,11 @@
 
   var grid = document.getElementById("people-grid");
   if (grid) {
-    var featured = (SI.MEMBERS || []).slice(0, 8);
+    var allMembers = SI.MEMBERS || [];
+    var withPhoto = allMembers.filter(function (m) { return m.photo && m.photo.indexOf('.png') !== -1; });
+    var featured = withPhoto.length >= 8 ? withPhoto.slice(0, 8) : allMembers.slice(0, 8);
     grid.innerHTML = featured.map(function (m) {
-      var idx = SI.MEMBERS.indexOf(m) + 1;
+      var idx = allMembers.indexOf(m) + 1;
       return (
         '<a class="person-card" href="anggota.html#m-' + idx + '" data-reveal>' +
           '<img src="' + esc(m.photo) + '" alt="' + esc(T("Foto ") + m.name) + '" loading="lazy" decoding="async" width="900" height="600">' +

@@ -171,7 +171,7 @@ window.SI_I18N_EN = {
   "Satu angkatan yang tumbuh bersama sejak PKKMB 2026 — dari kelas pagi,\nbegadang tugas, sampai proyek kelas pertama.": "One cohort growing together since orientation 2026 — from morning class,\nlate-night deadlines, to the first class project.",
   "Wajah kelas": "Class faces",
   "Kenalan dulu dengan teman sekelas.": "Get to know your classmates first.",
-  "Empat wajah pertama dari 157 anggota SI 2026. Klik kartu untuk profil dan QR Instagram.": "The first four faces of 157 SI 2026 members. Click a card for the profile and Instagram QR.",
+  "Empat wajah anggota SI 2026. Klik kartu untuk profil dan QR Instagram.": "Four SI 2026 member faces. Click a card for the profile and Instagram QR.",
   "Lihat semua 157 anggota": "See all 157 members",
   "Jejak langkah": "Footsteps",
   "Perjalanan yang sudah kita lewati.": "The journey we've already taken.",

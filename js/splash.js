@@ -5,13 +5,12 @@
    berpindah sebagai shared element dari tengah ke navbar, bukan dua elemen
    yang di-fade.
 
-   Timeline:
-     0–200ms    layar kosong #0A0E14
-     200–900ms  logo scale .8→1 + fade, spring 120/14, glow cyan menyusul
-     900–1700   logo layoutId ke navbar + tagline spring 140/16 (delay 100ms)
-     1700–1900  tagline fade out 200ms ease
-     1900–2300  background splash crossfade 400ms, hero mulai entrance
-     2500       overlay dibersihkan
+   Timeline (total ~3.2s):
+     0–250ms    Frame 0: bg-base polos + vignette sinematik
+     250–1100   Frame 1: logo translateZ -120→0, scale .85→1, blur 10→0, fade 0→1 (spring 110/15)
+     1100–1500  Frame 1.5: ring accent-cyan digambar (stroke-dashoffset 400ms ease) lalu fade out
+     1500–2300  Frame 2: logo layoutId ke navbar + tagline word-by-word (40ms/word, ~500ms)
+     2300–3200  Frame 3: bg blur fade in, tagline fade out 200ms, splash crossfade 450ms
    ========================================================================= */
 (function () {
   "use strict";
@@ -57,16 +56,20 @@
   var useSpring = Motion.useSpring;
   var useTransform = Motion.useTransform;
 
+  /* ------------------------------------------------------------- timeline */
   var T = {
-    logo: 200,
-    dock: 900,
-    taglineOut: 1700,
-    crossfade: 1900,
-    end: 2500,
+    logoIn: 250,
+    ring: 1100,
+    dock: 1500,
+    taglineOut: 2300,
+    crossfade: 2500,
+    end: 3200,
     skip: 500,
   };
-  var SPRING_IN = { type: "spring", stiffness: 120, damping: 14 };
-  var SPRING_LAYOUT = { type: "spring", stiffness: 140, damping: 16 };
+
+  var SPRING_IN = { type: "spring", stiffness: 110, damping: 15 };
+  var SPRING_LAYOUT = { type: "spring", stiffness: 120, damping: 18 };
+  var EASE_OUT = [0.16, 1, 0.3, 1];
 
   var revealed = false;
   var destroyed = false;
@@ -79,7 +82,7 @@
     root.classList.add("splash-logo-hidden");
     root.classList.add("splash-off");
     /* Mark navbar baru muncul setelah overlay benar-benar transparan. */
-    window.setTimeout(function () { root.classList.remove("splash-logo-hidden"); }, 400);
+    window.setTimeout(function () { root.classList.remove("splash-logo-hidden"); }, 450);
     try { d.dispatchEvent(new Event("si:splash-done")); } catch (e) {}
   }
 
@@ -103,6 +106,10 @@
     var r = el.getBoundingClientRect();
     return { left: r.left, top: r.top, width: r.width, height: r.height };
   }
+
+  /* Tagline dipecah per kata untuk animasi word-by-word. */
+  var TAGLINE = "Satu angkatan, satu ruang untuk bertumbuh.";
+  var WORDS = TAGLINE.split(" ");
 
   function Splash(props) {
     var phaseState = React.useState(0);
@@ -136,12 +143,13 @@
       var timers = [];
       function at(ms, fn) { timers.push(window.setTimeout(fn, ms)); }
 
-      at(T.logo, function () { setPhase(1); });
-      at(T.dock, function () { setPhase(2); });
-      at(T.taglineOut, function () { setPhase(3); });
-      at(T.crossfade, function () { setPhase(4); });
+      at(T.logoIn, function () { setPhase(1); });
+      at(T.ring, function () { setPhase(2); });
+      at(T.dock, function () { setPhase(3); });
+      at(T.taglineOut, function () { setPhase(4); });
+      at(T.crossfade, function () { setPhase(5); });
       at(T.end, function () {
-        setPhase(5);
+        setPhase(6);
         onEndRef.current();
       });
       at(T.skip, function () { setSkipReady(true); });
@@ -151,9 +159,9 @@
       };
     }, []);
 
-    /* Frame 4: mulai crossfade + lepas kunci Home supaya hero lanjut. */
+    /* Frame 5: mulai crossfade + lepas kunci Home supaya hero lanjut. */
     React.useEffect(function () {
-      if (phase === 4) onRevealRef.current();
+      if (phase === 5) onRevealRef.current();
     }, [phase]);
 
     /* Ukur slot tengah lalu posisi logo navbar; perubahan box dianimasikan
@@ -161,12 +169,12 @@
     React.useLayoutEffect(function () {
       var brand = d.querySelector(".brand__mark");
       if (phase < 1) return;
-      if (phase < 2 && slotRef.current) {
+      if (phase < 3 && slotRef.current) {
         var sr = measure(slotRef.current);
         setBox(sr);
         setCenter({ x: sr.left + sr.width / 2, y: sr.top + sr.height / 2 });
         setBoxReady(true);
-      } else if (phase < 4 && brand) {
+      } else if (phase < 6 && brand) {
         setBox(measure(brand));
       }
     }, [phase]);
@@ -174,11 +182,11 @@
     React.useEffect(function () {
       function onResize() {
         var brand = d.querySelector(".brand__mark");
-        if (phase >= 1 && phase < 2 && slotRef.current) {
+        if (phase >= 1 && phase < 3 && slotRef.current) {
           var sr = measure(slotRef.current);
           setBox(sr);
           setCenter({ x: sr.left + sr.width / 2, y: sr.top + sr.height / 2 });
-        } else if (phase >= 2 && phase < 4 && brand) {
+        } else if (phase >= 3 && phase < 6 && brand) {
           setBox(measure(brand));
         }
       }
@@ -206,7 +214,7 @@
     }, []);
 
     /* ------------------------------------------------------------- logo */
-    var logo = boxReady && phase >= 1 && phase < 5
+    var logo = boxReady && phase >= 1 && phase < 6
       ? h(motion.div, {
           layoutId: "logo",
           layout: true,
@@ -226,37 +234,117 @@
             height: 168,
             decoding: "async",
             draggable: false,
-            initial: { opacity: 0, scale: 0.8 },
-            animate: { opacity: 1, scale: 1 },
+            initial: { opacity: 0, scale: 0.85, z: -120, filter: "blur(10px)" },
+            animate: {
+              opacity: phase >= 5 ? 0 : 1,
+              scale: 1,
+              z: 0,
+              filter: "blur(0px)",
+            },
             transition: SPRING_IN,
           })
         )
       : null;
 
-    var glow = phase >= 1 && phase < 4
-      ? h(motion.span, {
+    /* Ring accent-cyan: digambar 400ms ease lalu fade out pelan. */
+    var ring = phase >= 2 && phase < 6
+      ? h(motion.svg, {
           "aria-hidden": "true",
-          className: "splash__glow",
-          style: { left: center.x, top: center.y },
+          className: "splash__ring",
+          viewBox: "0 0 100 100",
+          style: {
+            left: box.left + box.width / 2,
+            top: box.top + box.height / 2,
+          },
           initial: { opacity: 0 },
-          animate: { opacity: phase < 2 ? 1 : 0 },
-          transition: { duration: phase < 2 ? 0.7 : 0.5, ease: "easeOut" },
+          animate: {
+            opacity: phase >= 3 ? 0 : 1,
+          },
+          transition: {
+            opacity: phase >= 3
+              ? { duration: 0.2, ease: "easeOut" }
+              : { duration: 0.3, ease: "easeOut" },
+          },
+        },
+          h(motion.path, {
+            d: "M 50 2 A 48 48 0 1 1 49.99 2",
+            fill: "none",
+            stroke: "var(--accent-cyan)",
+            strokeWidth: 0.8,
+            strokeLinecap: "round",
+            initial: { pathLength: 1, opacity: 0 },
+            animate: {
+              pathLength: phase >= 3 ? 0 : 1,
+              opacity: phase >= 3 ? 0 : 1,
+            },
+            transition: {
+              pathLength: { duration: 0.4, ease: "easeOut" },
+              opacity: { duration: 0.2, ease: "easeOut" },
+            },
+          })
+        )
+      : null;
+
+    /* Tagline word-by-word: tiap kata delay 40ms, total ~500ms. */
+    var tagline = phase >= 3 && phase < 6
+      ? h(motion.p, {
+          className: "splash__tagline",
+          initial: { opacity: 0 },
+          animate: { opacity: phase >= 4 ? 0 : 1 },
+          transition: phase >= 4
+            ? { opacity: { duration: 0.2, ease: "easeOut" } }
+            : { opacity: { duration: 0.01 } },
+        },
+          WORDS.map(function (word, i) {
+            return h(motion.span, {
+              key: i,
+              className: "splash__word",
+              initial: { opacity: 0, y: 8 },
+              animate: phase >= 4
+                ? { opacity: 1, y: 0 }
+                : { opacity: 1, y: 0 },
+              transition: {
+                opacity: { delay: i * 0.04, duration: 0.25, ease: "easeOut" },
+                y: { delay: i * 0.04, duration: 0.3, ease: EASE_OUT },
+              },
+            }, word + (i < WORDS.length - 1 ? " " : ""));
+          })
+        )
+      : null;
+
+    /* Partikel ambient: 6-8 titik kecil, drift naik pelan. */
+    var particles = phase >= 1 && phase < 6
+      ? Array.from({ length: 7 }, function (_, i) {
+          var size = 2 + (i % 3);
+          var left = 15 + ((i * 13) % 70);
+          var top = 60 + ((i * 7) % 30);
+          var delay = i * 0.3;
+          var duration = 6 + (i % 4);
+          return h(motion.span, {
+            key: i,
+            className: "splash__particle",
+            "aria-hidden": "true",
+            style: {
+              left: left + "%",
+              top: top + "%",
+              width: size,
+              height: size,
+            },
+            initial: { opacity: 0, y: 0 },
+            animate: {
+              opacity: phase >= 5 ? 0 : 0.2,
+              y: phase >= 5 ? -20 : -30,
+            },
+            transition: {
+              opacity: { delay, duration: 1.2, ease: "easeOut" },
+              y: { delay, duration: duration, repeat: Infinity, ease: "linear", repeatType: "reverse" },
+            },
+          });
         })
       : null;
 
-    var tagline = phase >= 2 && phase < 5
-      ? h(motion.p, {
-          className: "splash__tagline",
-          initial: { opacity: 0, y: 12 },
-          animate: { opacity: phase >= 3 ? 0 : 1, y: 0 },
-          transition: phase >= 3
-            ? { opacity: { duration: 0.2, ease: "easeOut" } }
-            : { opacity: { delay: 0.1, type: "spring", stiffness: 140, damping: 16 }, y: { delay: 0.1, type: "spring", stiffness: 140, damping: 16 } },
-        }, T("Satu angkatan, satu ruang untuk bertumbuh."))
-      : null;
-
     return h(AnimatePresence, null,
-      phase < 5
+      phase < 6
         ? h(motion.div, {
             key: "splash",
             className: "splash",
@@ -264,28 +352,48 @@
             "aria-modal": "true",
             "aria-label": T("Intro SI 2026"),
             initial: { opacity: 1 },
-            animate: { opacity: phase >= 4 ? 0 : 1 },
+            animate: { opacity: phase >= 5 ? 0 : 1 },
             exit: { opacity: 0, transition: { duration: 0 } },
-            transition: phase >= 4 ? { duration: 0.4, ease: "easeOut" } : { duration: 0 },
-            style: { pointerEvents: phase >= 4 ? "none" : "auto" },
+            transition: phase >= 5 ? { duration: 0.45, ease: "easeOut" } : { duration: 0 },
+            style: { pointerEvents: phase >= 5 ? "none" : "auto" },
           },
+            /* Vignette sinematik: radial-gradient gelap di tepi. */
+            h("div", { className: "splash__vignette", "aria-hidden": "true" }),
+
+            /* Background blobs (sama dengan hero Home untuk kontinuitas). */
             h("div", { className: "splash__bg", "aria-hidden": "true" },
               h(motion.span, {
                 className: "splash__blob splash__blob--cyan",
                 style: { x: mx, y: my },
+                initial: { opacity: 0 },
+                animate: { opacity: phase >= 5 ? 0.6 : phase >= 4 ? 0.6 : 0 },
+                transition: { duration: 0.8, ease: "easeOut" },
               }),
               h(motion.span, {
                 className: "splash__blob splash__blob--gold",
                 style: { x: gx, y: gy },
-              }),
-              h("span", { className: "splash__dust" })
+                initial: { opacity: 0 },
+                animate: { opacity: phase >= 5 ? 0.6 : phase >= 4 ? 0.6 : 0 },
+                transition: { duration: 0.8, ease: "easeOut" },
+              })
             ),
-            glow,
+
+            /* Partikel ambient. */
+            h("div", { className: "splash__particles", "aria-hidden": "true" }, particles),
+
+            /* Stage: slot tengah + tagline. */
             h("div", { className: "splash__stage" },
               h("div", { className: "splash__slot", ref: slotRef, "aria-hidden": "true" }),
               tagline
             ),
+
+            /* Logo shared-layout. */
             logo,
+
+            /* Ring di sekitar logo. */
+            ring,
+
+            /* Tombol skip. */
             h(motion.button, {
               className: "splash__skip",
               type: "button",
