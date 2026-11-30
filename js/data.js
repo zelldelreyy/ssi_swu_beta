@@ -274,6 +274,12 @@ const EVENTS = [
 /* Galeri — GANTI file di assets/gallery/ dengan foto asli (JPG/WebP).
    width/height penting supaya layout tidak loncat saat lazy-load. */
 const GALLERY = [
+  { src: "assets/gallery/gupita-p01.jpg", caption: "Bareng Bu Gupita, dosen Algoritma", date: "Nov 2026", w: 1400, h: 1050 },
+  { src: "assets/gallery/gupita-p02.jpg", caption: "Bareng Bu Gupita, dosen Algoritma", date: "Nov 2026", w: 1400, h: 1050 },
+  { src: "assets/gallery/gupita-p03.jpg", caption: "Bareng Bu Gupita, dosen Algoritma", date: "Nov 2026", w: 1400, h: 1050 },
+  { src: "assets/gallery/gupita-p04.jpg", caption: "Bareng Bu Gupita, dosen Algoritma", date: "Nov 2026", w: 1400, h: 1050 },
+  { src: "assets/gallery/gupita-p05.jpg", caption: "Bareng Bu Gupita, dosen Algoritma", date: "Nov 2026", w: 1400, h: 1050 },
+  { src: "assets/gallery/gupita-p06.jpg", caption: "Bareng Bu Gupita, dosen Algoritma", date: "Nov 2026", w: 1400, h: 1050 },
   { src: "assets/gallery/gal-p01.jpg", caption: "Bareng Ibu Wika Purbasari", date: "Nov 2026", w: 1600, h: 900 },
   { src: "assets/gallery/gal-p02.jpg", caption: "Bareng Ibu Wika Purbasari", date: "Nov 2026", w: 1600, h: 900 },
   { src: "assets/gallery/gal-p03.jpg", caption: "Bareng Ibu Wika Purbasari", date: "Nov 2026", w: 1600, h: 900 },
