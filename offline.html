@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=1.4.0">
+  <link rel="stylesheet" href="css/style.css?v=1.4.3">
   <script>
     /* Halaman offline tetap mengikuti preferensi tema dan kontras tersimpan. */
     (function () {
@@ -22,7 +22,7 @@
       var lang = "id";
       try { theme = localStorage.getItem("si:theme") === "light" ? "light" : "dark"; } catch (e) {}
       root.setAttribute("data-theme", theme);
-      try { if (localStorage.getItem("si:contrast") === "high") root.setAttribute("data-contrast", "high"); } catch (e) {}
+      root.setAttribute("data-contrast", "high");
       try {
         var savedLang = localStorage.getItem("si:lang");
         if (savedLang === "id" || savedLang === "en") lang = savedLang;

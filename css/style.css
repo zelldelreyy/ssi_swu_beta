@@ -1200,6 +1200,8 @@ body:has(.nav.is-open)::after {
   overflow: hidden;
 }
 .lightbox[open] { animation: modal-in 250ms var(--ease-back); }
+.lightbox.is-portrait { width: min(560px, calc(100vw - 32px)); }
+.lightbox.is-square { width: min(800px, calc(100vw - 32px)); }
 .lightbox__inner { display: grid; }
 .lightbox__media { display: grid; place-items: center; background: #05080c; max-height: 72dvh; overflow: hidden; }
 .lightbox__media img { max-height: 72dvh; width: auto; max-width: 100%; object-fit: contain; }

@@ -99,7 +99,8 @@
   function fetchJSON(url, opts) {
     return fetch(url, opts).then(function (res) {
       if (!res.ok) throw new Error("Supabase HTTP " + res.status);
-      return res.status === 204 ? null : res.json();
+      /* return=minimal mengembalikan body kosong — jangan langsung res.json(). */
+      return res.text().then(function (body) { return body ? JSON.parse(body) : null; });
     });
   }
   function mapRow(r) {
@@ -189,13 +190,15 @@
     };
 
     if (REMOTE) {
+      /* return=minimal: baris pending tidak boleh di-SELECT ulang oleh RLS,
+         jadi return=representation akan ditolak. Body kosong itu normal. */
       return fetchJSON(endpoint(""), {
         method: "POST",
-        headers: headers({ Prefer: "return=representation" }),
+        headers: headers({ Prefer: "return=minimal" }),
         body: JSON.stringify([record]),
-      }).then(function (rows) {
+      }).then(function () {
         try { localStorage.setItem(LS_LAST, String(Date.now())); } catch (e) {}
-        return rows && rows[0] ? mapRow(rows[0]) : record;
+        return record;
       });
     }
 

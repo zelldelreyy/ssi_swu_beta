@@ -94,10 +94,18 @@
   /* --------------------------------------------------------- lightbox */
   var current = -1;
 
+  /* Frame lightbox menyesuaikan orientasi foto: portrait = frame sempit. */
+  function setFrame(p) {
+    var r = (p.w || 1200) / (p.h || 900);
+    dialog.classList.toggle("is-portrait", r < 0.9);
+    dialog.classList.toggle("is-square", r >= 0.9 && r <= 1.1);
+  }
+
   function openPhoto(dataIndex) {
     if (!dialog || !photos[dataIndex]) return;
     current = dataIndex;
     var p = photos[dataIndex];
+    setFrame(p);
     document.getElementById("lb-img").src = p.src;
     document.getElementById("lb-img").alt = p.caption;
     document.getElementById("lb-img").width = p.w || 1200;
@@ -111,6 +119,7 @@
     if (!visible.length) return;
     current = (current + dir + visible.length) % visible.length;
     var p = visible[current];
+    setFrame(p);
     document.getElementById("lb-img").src = p.src;
     document.getElementById("lb-img").alt = p.caption;
     document.getElementById("lb-img").width = p.w || 1200;

@@ -23,7 +23,7 @@
   var strip = document.getElementById("home-members");
   if (strip) {
     var allMembers = SI.MEMBERS || [];
-    var withPhoto = allMembers.filter(function (m) { return m.photo && m.photo.indexOf('.png') !== -1; });
+    var withPhoto = allMembers.filter(function (m) { return m.photo && /\.(png|jpe?g|webp)$/i.test(m.photo); });
     var featured = withPhoto.length >= 4 ? withPhoto.slice(0, 4) : allMembers.slice(0, 4);
     strip.innerHTML = featured.map(function (m) {
       var idx = allMembers.indexOf(m);

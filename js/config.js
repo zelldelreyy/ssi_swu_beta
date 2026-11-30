@@ -6,8 +6,8 @@
    ========================================================================= */
 window.SI_CONFIG = {
   supabase: {
-    url: "",       // contoh: "https://abcdefgh.supabase.co"
-    anonKey: "",   // anon public key (aman dipakai di frontend dengan RLS)
+    url: "https://hdgbmingfyeqogtihnjz.supabase.co",   // Project Settings → API → Project URL
+    anonKey: "sb_publishable_KhqSNU9ehTcYv-GpckeNbA_PTAl4vGk",   // publishable key (aman dipakai di frontend dengan RLS)
     table: "menfess"
   },
   menfess: {

@@ -26,7 +26,7 @@
   var grid = document.getElementById("people-grid");
   if (grid) {
     var allMembers = SI.MEMBERS || [];
-    var withPhoto = allMembers.filter(function (m) { return m.photo && m.photo.indexOf('.png') !== -1; });
+    var withPhoto = allMembers.filter(function (m) { return m.photo && /\.(png|jpe?g|webp)$/i.test(m.photo); });
     var featured = withPhoto.length >= 8 ? withPhoto.slice(0, 8) : allMembers.slice(0, 8);
     grid.innerHTML = featured.map(function (m) {
       var idx = allMembers.indexOf(m) + 1;
