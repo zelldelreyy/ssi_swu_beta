@@ -38,7 +38,10 @@
   var playBtn = document.getElementById("playlist-play");
   var expandBtn = document.getElementById("dock-expand");
   var closeBtn = document.getElementById("dock-close");
-  var started = false;
+  /* Dock berada di luar #main dan bisa bertahan saat router kembali ke
+     halaman ini; kontrolnya cukup di-bind sekali. */
+  var bindDock = !!dock && !dock.hasAttribute("data-dock-bound");
+  if (bindDock) dock.setAttribute("data-dock-bound", "1");
 
   function ensureIframe() {
     if (!frame || frame.getAttribute("data-ready") === "1") return;
@@ -68,11 +71,10 @@
 
   function showDock() {
     if (!dock) return;
-    var first = !started;
+    var first = !(frame && frame.getAttribute("data-ready") === "1");
     ensureIframe();
     dock.classList.add("is-visible");
     setOpen(true);
-    started = true;
     return first;
   }
 
@@ -82,18 +84,17 @@
       if (first) SI.toast(T("Player dibuka — tekan tombol play di dalam Spotify."));
     });
   }
-  if (expandBtn) {
+  if (bindDock && expandBtn) {
     expandBtn.addEventListener("click", function () {
       setOpen(!dock.classList.contains("is-open"));
     });
   }
-  if (closeBtn) {
+  if (bindDock && closeBtn) {
     closeBtn.addEventListener("click", function () {
       if (dock) dock.classList.remove("is-visible");
       setOpen(false);
       setTimeout(function () {
         if (frame) { frame.innerHTML = ""; frame.removeAttribute("data-ready"); }
-        started = false;
       }, 420);
       SI.toast(T("Player ditutup"));
     });
