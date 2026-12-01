@@ -319,6 +319,14 @@
       };
     }, []);
 
+    var langState = React.useState(0);
+    var setLangTick = langState[1];
+    React.useEffect(function () {
+      function onLang() { setLangTick(function (n) { return n + 1; }); }
+      d.addEventListener("si:langchange", onLang);
+      return function () { d.removeEventListener("si:langchange", onLang); };
+    }, []);
+
     var shown = open ? "menu" : current;
     var slide = reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 38, mass: 0.75 };
     var lift = reduce ? { duration: 0 } : { type: "spring", stiffness: 620, damping: 26, mass: 0.6 };
