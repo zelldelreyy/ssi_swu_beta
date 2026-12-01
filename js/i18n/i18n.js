@@ -84,7 +84,13 @@
   }
 
   function translateTextNode(node) {
-    var raw = node.nodeValue;
+    /* Node yang sudah diterjemahkan (dan belum diubah pihak lain) memakai
+       teks aslinya sebagai kunci, supaya apply() berulang tidak membalik
+       terjemahan ke bahasa Indonesia. */
+    if (node.__siI18nOrig !== undefined && node.nodeValue !== node.__siI18nLast) {
+      delete node.__siI18nOrig;
+    }
+    var raw = node.__siI18nOrig !== undefined ? node.__siI18nOrig : node.nodeValue;
     var key = norm(raw);
     if (!key) return;
     if (current === "en") {
@@ -92,6 +98,7 @@
       if (en != null) {
         if (node.__siI18nOrig === undefined) node.__siI18nOrig = raw;
         node.nodeValue = preserveWS(raw, en);
+        node.__siI18nLast = node.nodeValue;
       } else if (node.__siI18nOrig !== undefined) {
         node.nodeValue = node.__siI18nOrig;
         delete node.__siI18nOrig;
@@ -107,6 +114,11 @@
     ATTRS.forEach(function (name) {
       var value = el.getAttribute(name);
       if (!value) return;
+      var orig = el.__siI18nAttrs && el.__siI18nAttrs[name];
+      if (orig !== undefined) {
+        if (el.__siI18nAttrsLast && el.__siI18nAttrsLast[name] === value) value = orig;
+        else delete el.__siI18nAttrs[name];
+      }
       var key = norm(value);
       if (current === "en") {
         var en = EN[key];
@@ -114,6 +126,8 @@
           if (!el.__siI18nAttrs) el.__siI18nAttrs = {};
           if (el.__siI18nAttrs[name] === undefined) el.__siI18nAttrs[name] = value;
           el.setAttribute(name, en);
+          if (!el.__siI18nAttrsLast) el.__siI18nAttrsLast = {};
+          el.__siI18nAttrsLast[name] = en;
         } else if (el.__siI18nAttrs && el.__siI18nAttrs[name] !== undefined) {
           el.setAttribute(name, el.__siI18nAttrs[name]);
           delete el.__siI18nAttrs[name];

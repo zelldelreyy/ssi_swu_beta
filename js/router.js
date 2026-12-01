@@ -218,7 +218,7 @@
 
       if (SI.nav && SI.nav.setPage) SI.nav.setPage(page);
       try {
-        window.dispatchEvent(new CustomEvent("si:pagechange", { detail: { page: page } }));
+        d.dispatchEvent(new CustomEvent("si:pagechange", { bubbles: true, detail: { page: page } }));
       } catch (e) {}
 
       var hash = String(url || "").split("#")[1];
