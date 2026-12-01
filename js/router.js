@@ -276,8 +276,15 @@
 
         return new Promise(function (resolve) {
           var done = false;
+          var waits = 0;
           function finish() {
             if (done) return;
+            /* Tunggu sampai #main baru benar-benar terpasang di DOM, supaya
+               binding (bahasa, tema, ikon) menemukan elemennya. */
+            if (!next.isConnected && waits++ < 60) {
+              window.requestAnimationFrame(finish);
+              return;
+            }
             done = true;
             if (previous && previous.parentNode) previous.parentNode.removeChild(previous);
             afterSwap(next, data, push !== false, targetUrl);
