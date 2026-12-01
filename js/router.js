@@ -112,7 +112,7 @@
 
   function loadScript(src) {
     return new Promise(function (resolve) {
-      if (!src || loaded[src]) { resolve(); return; }
+      if (!src || (SHARED[src] && loaded[src])) { resolve(); return; }
       var s = d.createElement("script");
       s.src = src;
       s.async = false;
