@@ -13,6 +13,8 @@
   "use strict";
 
   var SI = (window.SI = window.SI || {});
+  if (SI.navReady) return;
+  SI.navReady = true;
   function T(key, vars) { return SI.t ? SI.t(key, vars) : key; }
   var d = document;
   var root = d.documentElement;

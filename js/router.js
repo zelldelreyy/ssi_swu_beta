@@ -51,9 +51,14 @@
     "js/qrcode-generator.js": 1,
   };
 
-  Array.prototype.forEach.call(d.querySelectorAll("script[src]"), function (s) {
-    loaded[s.getAttribute("src")] = 1;
-  });
+  /* Script setelah router.js (vendor, nav.js) belum ter-parse saat file ini
+     jalan, jadi daftar dipindai ulang sebelum setiap transisi. */
+  function syncLoaded() {
+    Array.prototype.forEach.call(d.querySelectorAll("script[src]"), function (s) {
+      loaded[s.getAttribute("src")] = 1;
+    });
+  }
+  syncLoaded();
 
   function refreshReact() {
     React = React || window.React;
@@ -118,6 +123,7 @@
   }
 
   function loadPageScripts(scripts) {
+    syncLoaded();
     var list = [];
     scripts.forEach(function (src) {
       if (!src || /^https?:/.test(src)) return;
