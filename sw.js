@@ -6,7 +6,7 @@
    - admin.html sengaja tidak di-cache.
    Naikkan CACHE_VERSION setiap kali mengubah file inti agar cache lama dibuang.
    ========================================================================= */
-const CACHE_VERSION = "si2026-v1.5.4";
+const CACHE_VERSION = "si2026-v1.5.5";
 
 const PRECACHE = [
   "./",
@@ -22,7 +22,7 @@ const PRECACHE = [
   "./offline.html",
   "./manifest.webmanifest",
   "./assets/icons/favicon-64.png",
-  "./css/style.css?v=1.4.0",
+  "./css/style.css?v=1.4.4",
   "./js/data.js",
   "./js/i18n/id.js",
   "./js/i18n/en.js",

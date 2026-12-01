@@ -378,6 +378,7 @@ code, kbd { font-family: var(--font-mono); font-size: 0.88em; }
 /* --nav-p diisi Framer Motion (useScroll/useTransform): 0 = pill lebar
    semi-transparan di dalam hero, 1 = pill ramping & lebih solid.
    Fallback tanpa React memakai .is-scrolled. */
+.site-header .container { max-width: 1440px; }
 .site-header {
   position: sticky;
   top: 0;
@@ -391,13 +392,13 @@ code, kbd { font-family: var(--font-mono); font-size: 0.88em; }
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: calc(28px - 8px * var(--nav-p));
   /* Pill mengikuti lebar kontennya (hug content). Saat scroll, teks brand
      mengecil + padding/gap menyusut sehingga pill ikut menyempit sendiri,
      tanpa perlu mengunci max-width. */
   width: fit-content;
-  max-width: min(1180px, 100%);
+  max-width: 100%;
   height: calc(66px - 8px * var(--nav-p));
   margin-inline: auto;
   padding: 0 calc(11px - 1px * var(--nav-p)) 0 calc(14px - 2px * var(--nav-p));
@@ -497,7 +498,8 @@ code, kbd { font-family: var(--font-mono); font-size: 0.88em; }
 
 .nav__links { position: relative; display: flex; flex: 0 0 auto; align-items: center; gap: 2px; }
 .nav__react { display: flex; align-items: center; gap: 2px; }
-.nav__fallback[hidden] { display: none; }
+.nav__fallback[hidden],
+.nav__links.is-enhanced > .nav__fallback { display: none !important; }
 .nav__link {
   position: relative;
   display: inline-flex;
@@ -1896,7 +1898,7 @@ dialog.is-closing { animation: modal-out 180ms ease-in forwards; }
   .tabbar { display: none; }
 }
 
-@media (min-width: 768px) and (max-width: 900px) {
+@media (min-width: 768px) and (max-width: 1023.98px) {
   .brand__text { display: none; }
 }
 
