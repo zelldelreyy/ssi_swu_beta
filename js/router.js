@@ -51,9 +51,14 @@
     "js/qrcode-generator.js": 1,
   };
 
-  Array.prototype.forEach.call(d.querySelectorAll("script[src]"), function (s) {
-    loaded[s.getAttribute("src")] = 1;
-  });
+  /* Script setelah router.js (vendor, nav.js) belum ter-parse saat file ini
+     jalan, jadi daftar dipindai ulang sebelum setiap transisi. */
+  function syncLoaded() {
+    Array.prototype.forEach.call(d.querySelectorAll("script[src]"), function (s) {
+      loaded[s.getAttribute("src")] = 1;
+    });
+  }
+  syncLoaded();
 
   function refreshReact() {
     React = React || window.React;
@@ -107,7 +112,7 @@
 
   function loadScript(src) {
     return new Promise(function (resolve) {
-      if (!src || loaded[src]) { resolve(); return; }
+      if (!src || (SHARED[src] && loaded[src])) { resolve(); return; }
       var s = d.createElement("script");
       s.src = src;
       s.async = false;
@@ -118,6 +123,7 @@
   }
 
   function loadPageScripts(scripts) {
+    syncLoaded();
     var list = [];
     scripts.forEach(function (src) {
       if (!src || /^https?:/.test(src)) return;
@@ -212,7 +218,7 @@
 
       if (SI.nav && SI.nav.setPage) SI.nav.setPage(page);
       try {
-        window.dispatchEvent(new CustomEvent("si:pagechange", { detail: { page: page } }));
+        d.dispatchEvent(new CustomEvent("si:pagechange", { bubbles: true, detail: { page: page } }));
       } catch (e) {}
 
       var hash = String(url || "").split("#")[1];
@@ -270,8 +276,15 @@
 
         return new Promise(function (resolve) {
           var done = false;
+          var waits = 0;
           function finish() {
             if (done) return;
+            /* Tunggu sampai #main baru benar-benar terpasang di DOM, supaya
+               binding (bahasa, tema, ikon) menemukan elemennya. */
+            if (!next.isConnected && waits++ < 60) {
+              window.requestAnimationFrame(finish);
+              return;
+            }
             done = true;
             if (previous && previous.parentNode) previous.parentNode.removeChild(previous);
             afterSwap(next, data, push !== false, targetUrl);

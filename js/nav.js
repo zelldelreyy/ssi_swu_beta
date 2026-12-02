@@ -13,6 +13,8 @@
   "use strict";
 
   var SI = (window.SI = window.SI || {});
+  if (SI.navReady) return;
+  SI.navReady = true;
   function T(key, vars) { return SI.t ? SI.t(key, vars) : key; }
   var d = document;
   var root = d.documentElement;
@@ -315,6 +317,14 @@
       return function () {
         d.removeEventListener("si:pagechange", onPage);
       };
+    }, []);
+
+    var langState = React.useState(0);
+    var setLangTick = langState[1];
+    React.useEffect(function () {
+      function onLang() { setLangTick(function (n) { return n + 1; }); }
+      d.addEventListener("si:langchange", onLang);
+      return function () { d.removeEventListener("si:langchange", onLang); };
     }, []);
 
     var shown = open ? "menu" : current;
