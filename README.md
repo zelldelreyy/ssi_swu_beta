@@ -197,7 +197,7 @@ Sebelum deploy, ganti placeholder berikut:
 - `https://si2026.vercel.app/` di **semua** `canonical`, `og:url`, dan `og:image` (cari di seluruh file HTML).
 - `halo@si2026.id` (footer, tombol mailto, `CLASS.email`).
 - `https://chat.whatsapp.com/XXXXXXXXXXXXXX` (footer + `CLASS.whatsappGroup`).
-- `si2026.wu` / `https://instagram.com/si2026.wu` (footer, `CLASS.instagram`).
+- `loop.infinitee` / `https://instagram.com/loop.infinitee` (footer, `CLASS.instagram`).
 - Data dosen wali dan nomor telepon di `ADVISOR`.
 - Nama, foto, dan Instagram seluruh anggota di `MEMBERS`.
 

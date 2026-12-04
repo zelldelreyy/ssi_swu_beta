@@ -17,8 +17,8 @@ const CLASS = {
     "berkumpul dalam satu ruang yang rapi.",
   motto: "Belajar bersama, tumbuh bersama.",
   // GANTI: akun Instagram kelas (dipakai sebagai tujuan QR default anggota)
-  instagram: "si2026.wu",
-  instagramUrl: "https://instagram.com/si2026.wu",
+  instagram: "loop.infinitee",
+  instagramUrl: "https://instagram.com/loop.infinitee",
   // GANTI: kontak & grup
   email: "halo@si2026.id",
   whatsappGroup: "https://chat.whatsapp.com/XXXXXXXXXXXXXX",
@@ -177,7 +177,7 @@ const MEMBERS = [
   { name: "Sebastian Nugroho Setiadi", nim: "SSI202604702", ig: null, photo: "assets/members/ssi-117.svg" },
   { name: "Seful Hidayah", nim: "SSI202604663", ig: null, photo: "assets/members/ssi-099.svg" },
   { name: "Selarizah Nainila Putri", nim: "SSI202604599", ig: null, photo: "assets/members/ssi-073.svg" },
-  { name: "Sesha Aninda Kirana", nim: "SSI202604646", ig: null, photo: "assets/members/ssi-091.svg" },
+  { name: "Sesha Aninda Kirana", nim: "SSI202604646", ig: "SESHAANINDA", photo: "assets/members/sesha-aninda-kirana.jpg" },
   { name: "Setiawan Wiganda", nim: "SSI202604701", ig: null, photo: "assets/members/ssi-116.svg" },
   { name: "Setya Nurrizka Aulia", nim: "SSI202604598", ig: null, photo: "assets/members/ssi-072.svg" },
   { name: "Sevano Anggara Putra", nim: "SSI202604482", ig: null, photo: "assets/members/ssi-040.svg" },
@@ -248,9 +248,9 @@ const MILESTONES = [
     icon: "globe",
   },
   {
-    date: "2026-12-07",
-    label: "07 Des 2026",
-    title: "Ujian Tengah Semester",
+    date: "2026-12-16",
+    label: "16 Des 2026",
+    title: "Ujian Akhir Semester",
     desc: "Minggu tenang dimulai. Belajar bareng dibuka tiap malam di kampus.",
     icon: "calendar",
   },
@@ -266,7 +266,7 @@ const MILESTONES = [
 
 /* Agenda untuk countdown di beranda. Yang terdekat & belum lewat dipakai otomatis. */
 const EVENTS = [
-  { title: "Ujian Tengah Semester", date: "2026-12-07T08:00:00+07:00", place: "Kampus STMIK Widya Utama" },
+  { title: "Ujian Akhir Semester", date: "2026-12-16T08:00:00+07:00", place: "Kampus STMIK Widya Utama" },
   { title: "Deadline proyek web kelas", date: "2027-01-10T23:59:00+07:00", place: "Online" },
   { title: "Makrab semester genap", date: "2027-02-14T16:00:00+07:00", place: "Lokasi menyusul" },
 ];
@@ -274,6 +274,15 @@ const EVENTS = [
 /* Galeri — GANTI file di assets/gallery/ dengan foto asli (JPG/WebP).
    width/height penting supaya layout tidak loncat saat lazy-load. */
 const GALLERY = [
+  { src: "assets/gallery/gal-p20.jpg", caption: "Foto bareng di depan kampus", date: "Des 2026", w: 900, h: 1600 },
+  { src: "assets/gallery/gal-p21.jpg", caption: "Foto bareng di depan kampus", date: "Des 2026", w: 900, h: 1600 },
+  { src: "assets/gallery/gal-p22.jpg", caption: "Foto bareng di depan kampus", date: "Des 2026", w: 900, h: 1600 },
+  { src: "assets/gallery/gal-p23.jpg", caption: "Foto bareng di depan kampus", date: "Des 2026", w: 900, h: 1600 },
+  { src: "assets/gallery/gal-p24.jpg", caption: "Foto bareng di depan kampus", date: "Des 2026", w: 900, h: 1600 },
+  { src: "assets/gallery/gal-p25.jpg", caption: "Foto angkatan di ruang kelas", date: "Des 2026", w: 1280, h: 720 },
+  { src: "assets/gallery/gal-p26.jpg", caption: "Foto angkatan di ruang kelas", date: "Des 2026", w: 1280, h: 720 },
+  { src: "assets/gallery/gal-p27.jpg", caption: "Foto angkatan di ruang kelas", date: "Des 2026", w: 1280, h: 720 },
+  { src: "assets/gallery/gal-p28.jpg", caption: "Foto angkatan di ruang kelas", date: "Des 2026", w: 1280, h: 720 },
   { src: "assets/gallery/gupita-p01.jpg", caption: "Bareng Bu Gupita, dosen Algoritma", date: "Nov 2026", w: 1400, h: 1050 },
   { src: "assets/gallery/gupita-p02.jpg", caption: "Bareng Bu Gupita, dosen Algoritma", date: "Nov 2026", w: 1400, h: 1050 },
   { src: "assets/gallery/gupita-p03.jpg", caption: "Bareng Bu Gupita, dosen Algoritma", date: "Nov 2026", w: 1400, h: 1050 },
