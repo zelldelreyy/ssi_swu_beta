@@ -383,11 +383,15 @@
     var titleEl = $("[data-countdown-title]", root);
     var dateEl = $("[data-countdown-date]", root);
     var fields = { d: $("[data-cd-d]", root), h: $("[data-cd-h]", root), m: $("[data-cd-m]", root), s: $("[data-cd-s]", root) };
-    if (titleEl) titleEl.textContent = T(ev.title);
     var target = new Date(ev.date).getTime();
-    var lang = SI.i18n && SI.i18n.get && SI.i18n.get() === "en" ? "en-US" : "id-ID";
-    var fmt = new Intl.DateTimeFormat(lang, { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
-    if (dateEl) dateEl.textContent = fmt.format(new Date(ev.date));
+    function renderLabels() {
+      if (titleEl) titleEl.textContent = T(ev.title);
+      var lang = SI.i18n && SI.i18n.get && SI.i18n.get() === "en" ? "en-US" : "id-ID";
+      var fmt = new Intl.DateTimeFormat(lang, { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+      if (dateEl) dateEl.textContent = fmt.format(new Date(ev.date));
+    }
+    renderLabels();
+    document.addEventListener("si:langchange", renderLabels);
     var timer;
     function tick() {
       var diff = Math.max(0, target - Date.now());
