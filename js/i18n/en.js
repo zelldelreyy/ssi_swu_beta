@@ -27,7 +27,7 @@ window.SI_I18N_EN = {
   "home.hero.title": "One cohort,<br>\n            <em class=\"accent-text\">one space</em><br>\n            to grow.",
   "home.hero.lead": "The digital hub of the Information Systems 2026 class. Classmate profiles, cohort milestones, event photos, the class playlist, and academic tools gathered in one tidy space.",
   "about.prose": "<p>\n              We started as <strong>157 strangers</strong> sitting in the same\n              classroom in September 2026. A few months later, there was a study\n              group, bonding-night schedule, and a class website built together.\n            </p>\n            <p>\n              This cohort's focus is simple: <strong>help each other</strong> through\n              heavy coursework, <strong>keep communication</strong> open, and\n              <strong>leave a trail</strong> worth revisiting — not just in everyone's\n              phone gallery.\n            </p>\n            <p>\n              This website is one of those trails. All member data, photos, and\n              stories here are managed by the class officers and updated as the\n              cohort moves forward.\n            </p>",
-  "members.note": "Note: some members have not sent their personal Instagram account yet. For\n          them, the QR automatically points to the class account\n          <a href=\"https://instagram.com/si2026.wu\" target=\"_blank\" rel=\"noopener\" class=\"cyan\">@si2026.wu</a>.",
+  "members.note": "Note: some members have not sent their personal Instagram account yet. For\n          them, the QR automatically points to the class account\n          <a href=\"https://instagram.com/loop.infinitee\" target=\"_blank\" rel=\"noopener\" class=\"cyan\">@loop.infinitee</a>.",
   "galeri.note": "The photos on this page are still placeholders. Replace the files in\n          <code>assets/gallery/</code> and update the list in <code>js/data.js</code>.",
   "playlist.policy": "Messages stay <strong>pending</strong> and only appear after approval by the officers. The profanity filter runs automatically as a first screen.",
   "academic.empty": "Group results will appear here after you press <strong>Shuffle now</strong>.",
@@ -60,9 +60,9 @@ window.SI_I18N_EN = {
   "milestone.5.title": "Class website launch",
   "milestone.5.desc": "The approval link was shared with the academic advisor and the class. One space for everyone.",
   "milestone.5.label": "14 Nov 2026",
-  "milestone.6.title": "Midterm exam",
+  "milestone.6.title": "Final exam",
   "milestone.6.desc": "A calm week begins. Nightly group study opens on campus.",
-  "milestone.6.label": "07 Dec 2026",
+  "milestone.6.label": "16 Dec 2026",
   "milestone.7.title": "Even semester",
   "milestone.7.desc": "Next semester's goal: one real project for a partner outside campus.",
   "milestone.7.label": "08 Feb 2027",
@@ -447,6 +447,7 @@ window.SI_I18N_EN = {
 
   /* ---------------------------------------------------------- app.js */
   "Ujian Tengah Semester": "Midterm exam",
+  "Ujian Akhir Semester": "Final exam",
   "Deadline proyek web kelas": "Class web project deadline",
   "Makrab semester genap": "Even-semester bonding night",
   "Mode kontras tinggi aktif": "High contrast mode enabled",
